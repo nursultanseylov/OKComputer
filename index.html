@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nursultan Seylov — сайты</title>
-<meta name="description" content="Лендинги, сайты-визитки и интернет-витрины под ключ. Заявки с сайта приходят в WhatsApp и Telegram. Пакеты от 90 000 ₸, срок от 3 дней.">
+<meta name="description" id="desc" content="Лендинги, сайты-визитки и интернет-витрины под ключ. Заявки с сайта приходят в WhatsApp и Telegram. Пакеты от 90 000 ₸, срок от 3 дней.">
 <link rel="canonical" href="https://nursultanseylov.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nursultanseylov.github.io/">
@@ -58,7 +58,7 @@ p{margin:0}
 .top .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;white-space:nowrap;margin-right:auto}
 .logo svg{width:36px;height:36px;flex:none}
-.menu{display:flex;gap:28px;font-weight:500;font-size:15px}
+.menu{display:flex;gap:24px;font-weight:500;font-size:15px;white-space:nowrap}
 .menu a{text-decoration:none;color:var(--muted)}
 .menu a:hover{color:var(--ink)}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
@@ -67,9 +67,13 @@ p{margin:0}
 .theme .sun{display:none}
 :root[data-theme=dark] .theme .sun{display:block}:root[data-theme=dark] .theme .moon{display:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
-@media(max-width:900px){.menu{display:none}}
+@media(max-width:1180px){.menu{display:none}}
 @media(max-width:420px){.top .btn{display:none}}
 
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;gap:2px;flex:none}
+.lang button{font:700 13px Inter,sans-serif;color:var(--muted);background:none;border:0;border-radius:9px;min-width:38px;height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--y);color:#1a1a2e}
+@media(max-width:420px){.top .wrap{gap:10px}.logo{font-size:15px}.logo svg{width:32px;height:32px}.lang button{min-width:34px}}
 /* hero */
 .hero{overflow-x:clip;padding-block:clamp(40px,6vw,80px) clamp(56px,7vw,96px)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
@@ -110,7 +114,8 @@ p{margin:0}
 .s-menu b{white-space:nowrap}
 .ph-top{background:#0f5f4c;color:#fff;padding:22px 12px 10px;display:flex;align-items:center;gap:10px}
 .ph-top i{width:30px;height:30px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex:none;color:#1a1a2e;font:800 14px Inter,sans-serif;font-style:normal}
-.ph-top b{display:block;font-size:14px;line-height:1.2;white-space:nowrap}
+.ph-top span{overflow:hidden}
+.ph-top b{display:block;font-size:14px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ph-top small{font-size:12px;opacity:.8;white-space:nowrap}
 .chat{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;padding:12px 10px 10px;overflow:hidden}
 .msg{background:#fff;color:#1a1a2e;border-radius:4px 14px 14px 14px;padding:8px 10px 6px;font-size:13px;line-height:1.4;box-shadow:0 1px 1px rgba(0,0,0,.06);max-width:92%}
@@ -237,6 +242,7 @@ footer a:hover{color:light-dark(#b38600,#ffd84a)}
       <a href="#services">Услуги</a><a href="#process">Как работаю</a><a href="#price">Цены</a><a href="#faq">Вопросы</a>
     </nav>
     <a class="btn btn-red" href="#contact">Обсудить проект</a>
+    <div class="lang" role="group" aria-label="Язык"><button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="kk" aria-pressed="false">KZ</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <button class="theme" id="theme" type="button" aria-label="Переключить тему">
       <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -249,7 +255,7 @@ footer a:hover{color:light-dark(#b38600,#ffd84a)}
   <div class="wrap hero-grid">
     <div>
       <span class="badge"><b></b>Принимаю новые проекты</span>
-      <h1>Сайты, которые приводят <span>клиентов</span></h1>
+      <h1 id="h1">Сайты, которые приводят <span>клиентов</span></h1>
       <p class="lead">Создаю лендинги, сайты-визитки и интернет-витрины под ключ. Заявки с сайта приходят прямо в ваш Telegram или WhatsApp, и вы отвечаете клиенту за секунды.</p>
       <div class="cta">
         <a class="btn btn-red" href="#contact">Обсудить проект <svg><use href="#arr"/></svg></a>
@@ -429,6 +435,144 @@ footer a:hover{color:light-dark(#b38600,#ffd84a)}
 <a class="fab" href="https://wa.me/77025479388" target="_blank" rel="noopener" aria-label="Написать в WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
+const I18N = {
+'Услуги': ['Қызметтер', 'Services'],
+'Как работаю': ['Қалай жұмыс істеймін', 'How I work'],
+'Цены': ['Бағалар', 'Pricing'],
+'Вопросы': ['Сұрақтар', 'FAQ'],
+'Обсудить проект': ['Жобаны талқылау', 'Discuss a project'],
+'Принимаю новые проекты': ['Жаңа жобаларды қабылдаймын', 'Taking on new projects'],
+'Создаю лендинги, сайты-визитки и интернет-витрины под ключ. Заявки с сайта приходят прямо в ваш Telegram или WhatsApp, и вы отвечаете клиенту за секунды.': ['Лендингтер, сайт-визиткалар және интернет-витриналарды толық дайын күйде жасаймын. Сайттан келген өтінімдер тікелей Telegram немесе WhatsApp-қа түседі, сіз клиентке бірнеше секундта жауап бересіз.', 'I build landing pages, business card websites and online catalogs from start to finish. Requests from the site go straight to your Telegram or WhatsApp, so you can reply to a client in seconds.'],
+'Смотреть цены': ['Бағаларды көру', 'See pricing'],
+'от 3 дней': ['3 күннен бастап', 'from 3 days'],
+'от брифа до запуска': ['брифтен іске қосуға дейін', 'from brief to launch'],
+'от 90 000 ₸': ['90 000 ₸-ден', 'from 90,000 ₸'],
+'стоимость под ключ': ['толық дайын баға', 'turnkey price'],
+'2 канала': ['2 арна', '2 channels'],
+'WhatsApp и Telegram': ['WhatsApp және Telegram', 'WhatsApp and Telegram'],
+'Адаптив': ['Бейімделгіш', 'Responsive'],
+'под любой экран': ['кез келген экранға', 'for any screen'],
+'Сауле кофе': ['Сәуле кофе', 'Saule Coffee'],
+'С': ['С', 'S'],
+'Меню': ['Мәзір', 'Menu'],
+'О нас': ['Біз туралы', 'About'],
+'Контакты': ['Байланыс', 'Contacts'],
+'Утренний кофе в двух шагах от дома': ['Таңғы кофе үйіңіздің жанында', 'Morning coffee just around the corner'],
+'Обжариваем зерно сами, печём круассаны с 7 утра. Забронируйте стол за минуту.': ['Дәнді өзіміз қуырамыз, круассандарды таңғы 7-ден пісіреміз. Үстелді бір минутта брондаңыз.', 'We roast our own beans and bake croissants from 7 am. Book a table in a minute.'],
+'Забронировать стол': ['Үстел брондау', 'Book a table'],
+'Капучино': ['Капучино', 'Cappuccino'],
+'Раф': ['Раф', 'Raf'],
+'Круассан': ['Круассан', 'Croissant'],
+'Заявки с сайта': ['Сайттан өтінімдер', 'Website requests'],
+'Сообщение': ['Хабарлама', 'Message'],
+'Пример: сайт кофейни и заявки, которые он присылает владельцу в WhatsApp': ['Мысал: кофехана сайты және ол иесіне WhatsApp-қа жіберетін өтінімдер', 'Example: a café website and the requests it sends to the owner on WhatsApp'],
+'Что я делаю': ['Не істеймін', 'What I do'],
+'Четыре формата. Не уверены, какой нужен вам? Опишите задачу, и я подскажу.': ['Төрт формат. Қайсысы керек екенін білмейсіз бе? Міндетті сипаттаңыз, мен кеңес беремін.', 'Four formats. Not sure which one you need? Describe your task and I will advise.'],
+'Лендинг': ['Лендинг', 'Landing page'],
+'Одна страница под одну задачу: собрать заявки, записать на услугу, продать продукт или курс. Короткий путь от первого экрана до кнопки «Записаться».': ['Бір міндетке арналған бір бет: өтінімдер жинау, қызметке жазу, өнімді немесе курсты сату. Бірінші экраннан «Жазылу» батырмасына дейінгі қысқа жол.', 'One page for one goal: collect requests, book a service, sell a product or a course. A short path from the first screen to the “Book now” button.'],
+'Для мастеров, курсов, услуг': ['Шеберлерге, курстарға, қызметтерге', 'For specialists, courses, services'],
+'Сайт-визитка': ['Сайт-визитка', 'Business card website'],
+'Несколько страниц: о вас, услуги, цены, примеры работ, контакты. Клиент находит вас в поиске и сразу понимает, чем вы полезны.': ['Бірнеше бет: сіз туралы, қызметтер, бағалар, жұмыс үлгілері, байланыс. Клиент сізді іздеу арқылы тауып, сіздің пайдаңызды бірден түсінеді.', 'Several pages: about you, services, prices, work samples, contacts. Clients find you in search and instantly see how you can help.'],
+'Для студий, кабинетов, фирм': ['Студияларға, кабинеттерге, фирмаларға', 'For studios, salons, companies'],
+'Интернет-витрина': ['Интернет-витрина', 'Online catalog'],
+'Каталог товаров с карточками, фильтрами и заказом через заявку или мессенджер. Вы сами добавляете и меняете товары.': ['Тауар карточкалары, сүзгілер және өтінім немесе мессенджер арқылы тапсырыс беретін каталог. Тауарларды өзіңіз қосып, өзгертесіз.', 'A product catalog with cards, filters and ordering via a request form or messenger. You add and edit products yourself.'],
+'Для магазинов и производства': ['Дүкендерге және өндіріске', 'For shops and manufacturers'],
+'Редизайн и доработка': ['Редизайн және жетілдіру', 'Redesign and improvements'],
+'Обновлю внешний вид устаревшего сайта, ускорю загрузку, исправлю отображение на телефонах и добавлю то, чего не хватает.': ['Ескірген сайттың сыртқы түрін жаңартамын, жүктелуін жылдамдатамын, телефондағы көрінісін түзетемін және жетіспейтінін қосамын.', 'I will refresh an outdated website, speed up loading, fix how it looks on phones and add what is missing.'],
+'Для уже работающих сайтов': ['Жұмыс істеп тұрған сайттарға', 'For existing websites'],
+'В каждый проект входит': ['Әр жобаға кіреді', 'Every project includes'],
+'Вы получаете готовый к работе сайт со всем необходимым для запуска.': ['Сіз іске қосуға қажеттінің бәрі бар, жұмысқа дайын сайт аласыз.', 'You get a ready-to-work website with everything needed for launch.'],
+'Адаптивная вёрстка': ['Бейімделгіш беттеу', 'Responsive layout'],
+'Сайт удобен на телефоне, планшете и компьютере. Проверяю на реальных размерах экранов.': ['Сайт телефонда, планшетте және компьютерде ыңғайлы. Нақты экран өлшемдерінде тексеремін.', 'The site works well on phones, tablets and computers. I test it on real screen sizes.'],
+'Заявки в мессенджер': ['Өтінімдер мессенджерге', 'Requests to your messenger'],
+'Форма на сайте отправляет обращение в Telegram или WhatsApp, чтобы вы отвечали быстро.': ['Сайттағы форма өтінішті Telegram немесе WhatsApp-қа жібереді, сіз жылдам жауап бересіз.', 'The form on the site sends requests to Telegram or WhatsApp so you can reply quickly.'],
+'Быстрая загрузка': ['Жылдам жүктелу', 'Fast loading'],
+'Оптимизирую изображения и код, чтобы страница открывалась без ожидания даже на мобильном интернете.': ['Суреттер мен кодты оңтайландырамын, бет мобильді интернетте де күттірмей ашылады.', 'I optimize images and code so the page opens without waiting, even on mobile internet.'],
+'Основа для поиска': ['Іздеуге негіз', 'Search basics'],
+'Заголовки, описания и структура страниц подготовлены так, чтобы сайт находили в Google и Яндексе.': ['Тақырыптар, сипаттамалар және беттердің құрылымы сайтты Google мен Яндекстен табатындай дайындалған.', 'Titles, descriptions and page structure are set up so people can find the site on Google and Yandex.'],
+'Домен и хостинг': ['Домен және хостинг', 'Domain and hosting'],
+'Помогу выбрать, подключу и запущу сайт на вашем адресе. Доступы остаются у вас.': ['Таңдауға көмектесемін, қосып, сайтты сіздің мекенжайыңызда іске қосамын. Қолжетімділік сізде қалады.', 'I will help you choose one, connect it and launch the site at your address. All access stays with you.'],
+'Инструкция по правкам': ['Түзету нұсқаулығы', 'Editing guide'],
+'После запуска передаю короткую инструкцию: как менять тексты, цены и фотографии самостоятельно.': ['Іске қосқаннан кейін мәтіндерді, бағаларды және суреттерді өзіңіз қалай өзгертуге болатыны туралы қысқа нұсқаулық беремін.', 'After launch I give you a short guide on how to change texts, prices and photos yourself.'],
+'Как мы работаем': ['Қалай жұмыс істейміз', 'How we work'],
+'Вы видите результат на каждом шаге, а стоимость называю до начала работы.': ['Әр қадамда нәтижені көресіз, ал бағасын жұмыс басталғанға дейін айтамын.', 'You see the result at every step, and I name the price before work begins.'],
+'Бриф': ['Бриф', 'Brief'],
+'Обсуждаем задачу, аудиторию и сайты, которые вам нравятся. Фиксирую состав страниц и стоимость.': ['Міндетті, аудиторияны және сізге ұнайтын сайттарды талқылаймыз. Беттер құрамы мен бағасын бекітемін.', 'We discuss your goal, audience and websites you like. I fix the list of pages and the price.'],
+'Структура и дизайн': ['Құрылым және дизайн', 'Structure and design'],
+'Показываю макет главной страницы. Правим, пока вам не станет нравиться каждый экран.': ['Басты беттің макетін көрсетемін. Әр экран ұнағанша түзетеміз.', 'I show you a mockup of the home page. We refine it until you like every screen.'],
+'Разработка': ['Әзірлеу', 'Development'],
+'Собираю сайт, подключаю формы и проверяю на телефонах и в разных браузерах. Вы видите промежуточный результат.': ['Сайтты жинаймын, формаларды қосамын, телефондар мен түрлі браузерлерде тексеремін. Аралық нәтижені көресіз.', 'I build the site, connect the forms and test it on phones and different browsers. You see progress along the way.'],
+'Запуск и поддержка': ['Іске қосу және қолдау', 'Launch and support'],
+'Публикую на вашем домене, передаю доступы и инструкцию. Отвечаю на вопросы после запуска.': ['Сіздің доменіңізде жариялаймын, қолжетімділік пен нұсқаулықты беремін. Іске қосқаннан кейін сұрақтарға жауап беремін.', 'I publish it on your domain and hand over access and the guide. I answer questions after launch.'],
+'Стоимость': ['Бағасы', 'Pricing'],
+'Три пакета под разные задачи. Точную сумму называю после короткого брифа, до начала работы.': ['Түрлі міндеттерге арналған үш пакет. Нақты соманы қысқа брифтен кейін, жұмыс басталғанға дейін айтамын.', 'Three packages for different needs. I name the exact price after a short brief, before work begins.'],
+'Базовый': ['Базалық', 'Basic'],
+'от': ['бастап', 'from'],
+'Срок:': ['Мерзімі:', 'Time:'],
+'3–5 дней': ['3–5 күн', '3–5 days'],
+'5–7 дней': ['5–7 күн', '5–7 days'],
+'7–14 дней': ['7–14 күн', '7–14 days'],
+'Сайт с адаптацией под вашу компанию': ['Компанияңызға бейімделген сайт', 'A website tailored to your company'],
+'Удобно на телефоне и на компьютере': ['Телефонда да, компьютерде де ыңғайлы', 'Works well on phones and computers'],
+'Запуск на вашем домене': ['Сіздің доменіңізде іске қосу', 'Launch on your domain'],
+'Выбрать Базовый': ['Базалықты таңдау', 'Choose Basic'],
+'Рекомендую': ['Ұсынамын', 'Recommended'],
+'Бизнес': ['Бизнес', 'Business'],
+'Всё из пакета «Базовый»': ['«Базалық» пакеттің бәрі', 'Everything in Basic'],
+'Заявки и кнопка WhatsApp на сайте': ['Сайтта өтінімдер және WhatsApp батырмасы', 'Request form and WhatsApp button'],
+'SEO: основа для Google и Яндекса': ['SEO: Google мен Яндекске негіз', 'SEO basics for Google and Yandex'],
+'Аналитика посещений сайта': ['Сайтқа кіру аналитикасы', 'Website visit analytics'],
+'Выбрать Бизнес': ['Бизнесті таңдау', 'Choose Business'],
+'Премиум': ['Премиум', 'Premium'],
+'Всё из пакета «Бизнес»': ['«Бизнес» пакеттің бәрі', 'Everything in Business'],
+'Расширенные функции под вашу задачу': ['Міндетіңізге арналған кеңейтілген функциялар', 'Advanced features for your task'],
+'Состав функций обсуждаем на брифе': ['Функциялар құрамын брифте талқылаймыз', 'We agree on the features during the brief'],
+'Выбрать Премиум': ['Премиумды таңдау', 'Choose Premium'],
+'Цены указаны «от»: итоговая сумма зависит от задачи. Напишите, и после короткого брифа я назову точную стоимость до начала работы.': ['Бағалар «бастап» көрсетілген: соңғы сома міндетке байланысты. Жазыңыз, қысқа брифтен кейін жұмыс басталғанға дейін нақты бағасын айтамын.', 'Prices are starting prices: the final amount depends on the task. Message me, and after a short brief I will name the exact price before work begins.'],
+'Частые вопросы': ['Жиі қойылатын сұрақтар', 'Frequently asked questions'],
+'Не нашли ответ? Напишите, отвечу в течение дня.': ['Жауап таппадыңыз ба? Жазыңыз, бір күн ішінде жауап беремін.', 'Didn’t find an answer? Message me, I reply within a day.'],
+'Что нужно от меня, чтобы начать?': ['Бастау үшін менен не қажет?', 'What do you need from me to start?'],
+'Ответы на короткий бриф, логотип (если есть), фото работ или товаров, цены и контакты. Если текстов нет, помогу составить их по вашим ответам.': ['Қысқа брифке жауаптар, логотип (бар болса), жұмыстардың немесе тауарлардың суреттері, бағалар мен байланыс. Мәтіндер болмаса, жауаптарыңыз бойынша құрастыруға көмектесемін.', 'Answers to a short brief, your logo (if you have one), photos of your work or products, prices and contacts. If you have no texts, I will help write them from your answers.'],
+'Куда будут приходить заявки?': ['Өтінімдер қайда келеді?', 'Where will requests arrive?'],
+'Туда, где вам удобнее отвечать: в WhatsApp или Telegram. Клиент оставляет заявку на сайте, и она сразу приходит вам в телефон.': ['Сізге жауап беру ыңғайлы жерге: WhatsApp немесе Telegram-ға. Клиент сайтта өтінім қалдырады, ол бірден телефоныңызға келеді.', 'Wherever it is easier for you to reply: WhatsApp or Telegram. A client leaves a request on the site and it lands on your phone right away.'],
+'Что если мне не понравится дизайн?': ['Дизайн ұнамаса ше?', 'What if I don’t like the design?'],
+'Сначала показываю макет главной страницы и только потом собираю сайт. Правим, пока вам не станет нравиться каждый экран.': ['Алдымен басты беттің макетін көрсетемін, содан кейін ғана сайтты жинаймын. Әр экран ұнағанша түзетеміз.', 'First I show you a mockup of the home page, and only then build the site. We refine it until you like every screen.'],
+'Смогу ли я сам менять тексты и цены?': ['Мәтіндер мен бағаларды өзім өзгерте аламын ба?', 'Can I change texts and prices myself?'],
+'Да. После запуска передаю короткую инструкцию: как менять тексты, цены и фотографии самостоятельно.': ['Иә. Іске қосқаннан кейін мәтіндерді, бағаларды және суреттерді өзіңіз қалай өзгертуге болатыны туралы қысқа нұсқаулық беремін.', 'Yes. After launch I give you a short guide on how to change texts, prices and photos yourself.'],
+'Сайт будет моим?': ['Сайт менікі бола ма?', 'Will the website be mine?'],
+'Да. Сайт запускается на вашем домене, все доступы остаются у вас.': ['Иә. Сайт сіздің доменіңізде іске қосылады, барлық қолжетімділік сізде қалады.', 'Yes. The site launches on your domain and all access stays with you.'],
+'Расскажите о задаче': ['Міндетіңіз туралы айтыңыз', 'Tell me about your project'],
+'Опишите бизнес и что должен делать сайт. Отвечу с оценкой сроков и стоимости в течение одного дня.': ['Бизнесіңізді және сайт не істеуі керек екенін сипаттаңыз. Бір күн ішінде мерзімі мен бағасын бағалап жауап беремін.', 'Describe your business and what the website should do. I will reply with a time and price estimate within one day.'],
+'Ваше имя': ['Атыңыз', 'Your name'],
+'Что нужно': ['Не керек', 'What you need'],
+'Редизайн': ['Редизайн', 'Redesign'],
+'Пока не знаю': ['Әлі білмеймін', 'Not sure yet'],
+'О вашем бизнесе': ['Бизнесіңіз туралы', 'About your business'],
+'Отправить в WhatsApp': ['WhatsApp-қа жіберу', 'Send via WhatsApp'],
+'Откроется WhatsApp с готовым сообщением, останется нажать «Отправить».': ['Дайын хабарламамен WhatsApp ашылады, тек «Жіберу» батырмасын басыңыз.', 'WhatsApp will open with a ready message, you just tap “Send”.'],
+'Отвечу в течение дня': ['Бір күн ішінде жауап беремін', 'I reply within a day'],
+'С оценкой сроков и стоимости вашего проекта.': ['Жобаңыздың мерзімі мен бағасын бағалаймын.', 'With a time and price estimate for your project.'],
+'© 2026 Nursultan Seylov · веб-дизайн и разработка': ['© 2026 Nursultan Seylov · веб-дизайн және әзірлеу', '© 2026 Nursultan Seylov · web design and development']
+};
+const I18N_X = {
+  h1: ['Сайты, которые приводят <span>клиентов</span>', '<span>Клиент</span> әкелетін сайттар', 'Websites that bring you <span>clients</span>'],
+  name_ph: ['Например, Айгерим', 'Мысалы, Айгерім', 'For example, Aigerim'],
+  msg_ph: ['Чем занимаетесь и что должен делать сайт', 'Немен айналысасыз және сайт не істеуі керек', 'What you do and what the site should do'],
+  newreq: ['Новая заявка · ', 'Жаңа өтінім · ', 'New request · '],
+  desc: ['Лендинги, сайты-визитки и интернет-витрины под ключ. Заявки с сайта приходят в WhatsApp и Telegram. Пакеты от 90 000 ₸, срок от 3 дней.', 'Лендингтер, сайт-визиткалар және интернет-витриналар толық дайын күйде. Өтінімдер WhatsApp пен Telegram-ға келеді. Пакеттер 90 000 ₸-ден, мерзімі 3 күннен.', 'Turnkey landing pages, business card websites and online catalogs. Requests arrive in WhatsApp and Telegram. Packages from 90,000 ₸, from 3 days.'],
+  wa: [
+    (n, t, m) => 'Здравствуйте, Нурсултан! Меня зовут ' + n + '. Нужен: ' + t + '. ' + m,
+    (n, t, m) => 'Сәлеметсіз бе, Нұрсұлтан! Менің атым ' + n + '. Керегі: ' + t + '. ' + m,
+    (n, t, m) => 'Hello Nursultan! My name is ' + n + '. I need: ' + t + '. ' + m
+  ],
+  chat: [
+    [['in','Айгерим','Здравствуйте! Хочу забронировать стол на 4 человек, суббота 19:00','10:42'],['me','','Здравствуйте, Айгерим! Забронировали, ждём вас в субботу ☕','10:43'],['in','Данияр','Можно заказать кофе и выпечку в офис на 15 человек?','11:08'],['in','Мадина','Есть ли у вас безлактозное молоко?','11:35'],['me','','Да, есть овсяное и безлактозное 🙂','11:36'],['in','Ержан','Хочу заказать торт на день рождения, к пятнице','12:02']],
+    [['in','Айгерім','Сәлеметсіз бе! Сенбі 19:00-ге 4 адамға үстел брондағым келеді','10:42'],['me','','Сәлеметсіз бе, Айгерім! Брондадық, сенбіде күтеміз ☕','10:43'],['in','Данияр','Кеңсеге 15 адамға кофе мен тоқаш тапсыруға бола ма?','11:08'],['in','Мадина','Сізде лактозасыз сүт бар ма?','11:35'],['me','','Иә, сұлы және лактозасыз сүт бар 🙂','11:36'],['in','Ержан','Жұмаға туған күнге торт тапсырғым келеді','12:02']],
+    [['in','Aigerim','Hi! I’d like to book a table for 4, Saturday 7 pm','10:42'],['me','','Hi Aigerim! Booked, see you on Saturday ☕','10:43'],['in','Daniyar','Can we order coffee and pastries to the office for 15 people?','11:08'],['in','Madina','Do you have lactose-free milk?','11:35'],['me','','Yes, we have oat and lactose-free milk 🙂','11:36'],['in','Yerzhan','I’d like to order a birthday cake for Friday','12:02']]
+  ]
+};
+</script>
+<script>
 {
   const root = document.documentElement;
   document.getElementById('theme').addEventListener('click', () => {
@@ -437,36 +581,55 @@ footer a:hover{color:light-dark(#b38600,#ffd84a)}
     try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
   });
 
-  const script = [
-    ['in', 'Айгерим', 'Здравствуйте! Хочу забронировать стол на 4 человек, суббота 19:00', '10:42'],
-    ['me', '', 'Здравствуйте, Айгерим! Забронировали, ждём вас в субботу ☕', '10:43'],
-    ['in', 'Данияр', 'Можно заказать кофе и выпечку в офис на 15 человек?', '11:08'],
-    ['in', 'Мадина', 'Есть ли у вас безлактозное молоко?', '11:35'],
-    ['me', '', 'Да, есть овсяное и безлактозное 🙂', '11:36'],
-    ['in', 'Ержан', 'Хочу заказать торт на день рождения, к пятнице', '12:02']
-  ];
+  const IDX = { ru: 0, kk: 1, en: 2 };
+  let L = 0;
   const chat = document.getElementById('chat');
   const bubble = (m, isNew) => {
     const d = document.createElement('div');
     d.className = 'msg' + (m[0] === 'me' ? ' me' : '') + (isNew ? ' new' : '');
-    if (m[0] === 'in') { const s = document.createElement('strong'); s.textContent = 'Новая заявка · ' + m[1]; d.append(s); }
+    if (m[0] === 'in') { const s = document.createElement('strong'); s.textContent = I18N_X.newreq[L] + m[1]; d.append(s); }
     const p = document.createElement('span'); p.textContent = m[2];
     const t = document.createElement('time'); t.textContent = m[3];
     d.append(p, t);
     return d;
   };
-  script.slice(0, 3).forEach(m => chat.append(bubble(m, false)));
   let i = 3;
+  const fillChat = () => { chat.replaceChildren(); I18N_X.chat[L].slice(0, 3).forEach(m => chat.append(bubble(m, false))); i = 3; };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => {
-    chat.append(bubble(script[i % script.length], true));
+    const s = I18N_X.chat[L];
+    chat.append(bubble(s[i % s.length], true));
     while (chat.children.length > 5) chat.firstElementChild.remove();
     i++;
   }, 3200);
 
+  const texts = [];
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: n => n.nodeValue.trim() && !n.parentElement.closest('svg,script,style,#chat,#h1') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+  while (walker.nextNode()) texts.push([walker.currentNode, walker.currentNode.nodeValue]);
+  const h1 = document.getElementById('h1'), nameIn = document.getElementById('f-name'), msgIn = document.getElementById('f-msg'), desc = document.getElementById('desc');
+  const setLang = code => {
+    L = IDX[code] ?? 0;
+    document.documentElement.lang = code;
+    for (const [node, ru] of texts) {
+      const key = ru.trim(), tr = I18N[key];
+      node.nodeValue = L === 0 || !tr ? ru : ru.replace(key, tr[L - 1]);
+    }
+    h1.innerHTML = I18N_X.h1[L];
+    nameIn.placeholder = I18N_X.name_ph[L];
+    msgIn.placeholder = I18N_X.msg_ph[L];
+    desc.content = I18N_X.desc[L];
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.l === code)));
+    fillChat();
+    try { localStorage.setItem('lang', code); } catch (e) {}
+  };
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.l)));
+  let start = 'ru';
+  try { start = localStorage.getItem('lang') || ((navigator.language || '').startsWith('kk') ? 'kk' : (navigator.language || '').startsWith('en') ? 'en' : 'ru'); } catch (e) {}
+  setLang(start);
+
   document.getElementById('lead').addEventListener('submit', e => {
     e.preventDefault();
     const f = e.target;
-    const text = 'Здравствуйте, Нурсултан! Меня зовут ' + f.name.value.trim() + '. Нужен: ' + f.type.value + '. ' + f.msg.value.trim();
+    const text = I18N_X.wa[L](f.name.value.trim(), f.type.value, f.msg.value.trim());
     window.open('https://wa.me/77025479388?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
 
